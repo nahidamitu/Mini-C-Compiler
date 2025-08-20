@@ -1,0 +1,37 @@
+# Makefile.txt - build with: make -f Makefile.txt
+CC=gcc
+CFLAGS=-O2 -std=c11
+
+OBJS=lexer.o parser.o semantic.o intermediate.o optimize.o codegen.o main.o input.o
+
+all: minic.exe
+
+minic.exe: $(OBJS)
+	$(CC) $(CFLAGS) -o minic.exe $(OBJS)
+
+lexer.o: lexer.c
+	$(CC) $(CFLAGS) -c lexer.c
+
+parser.o: parser.c
+	$(CC) $(CFLAGS) -c parser.c
+
+semantic.o: semantic.c
+	$(CC) $(CFLAGS) -c semantic.c
+
+intermediate.o: intermediate.c
+	$(CC) $(CFLAGS) -c intermediate.c
+
+optimize.o: optimize.c
+	$(CC) $(CFLAGS) -c optimize.c
+
+codegen.o: codegen.c
+	$(CC) $(CFLAGS) -c codegen.c
+
+main.o: main.c
+	$(CC) $(CFLAGS) -c main.c
+
+input.o: input.c
+	$(CC) $(CFLAGS) -c input.c
+
+clean:
+	rm -f *.o minic.exe intermediate.txt optimized.txt codegen.asm tokens.txt syntax_semantic.txt parse_tree.txt normalized.txt

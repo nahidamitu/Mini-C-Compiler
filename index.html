@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mini C Compiler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Mini C Compiler</h1>
+    <div class="badge">Six-Phase Compilation Visualizer</div>
+    <div class="input-row">
+      <input id="expr" placeholder="Example: area = length * width + height * depth">
+      <button id="demo">Insert Demo</button>
+      <button id="run">Compile & Analyze</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs">
+      <button data-tab="lex">1. Lexical Analysis</button>
+      <button data-tab="syn">2. Syntax Analysis</button>
+      <button data-tab="sem">3. Semantic Analysis</button>
+      <button data-tab="ir">4. Intermediate Code</button>
+      <button data-tab="opt">5. Optimization</button>
+      <button data-tab="cg">6. Code Generation</button>
+    </nav>
+
+    <section id="lex" class="card">
+      <h2>Lexical Analysis</h2>
+      <div class="grid2">
+        <div>
+          <h3>Symbol Table</h3>
+          <table id="symtab"><thead><tr><th>ID</th><th>Variable</th><th>Type</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div>
+          <h3>Tokens</h3>
+          <div id="tokens" class="chips"></div>
+          <h3>Normalized Expression</h3>
+          <pre id="normalized"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="syn" class="card">
+      <h2>Syntax Analysis</h2>
+      <h3>Syntax Tree</h3>
+      <canvas id="tree" width="800" height="420"></canvas>
+      
+    </section>
+
+    <section id="sem" class="card">
+      <h2>Semantic Analysis</h2>
+      <div class="grid2">
+        <canvas id="treeSem" width="800" height="420"></canvas>
+        <div>
+          <h3>Variable Mapping</h3>
+          <table id="vartab"><thead><tr><th>ID</th><th>Variable</th><th>Type</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="ir" class="card">
+      <h2>Intermediate Code</h2>
+      <pre id="tac"></pre>
+      <div class="explain">
+        <h3>Understanding Intermediate Code Generation</h3>
+        <ul>
+          <li><b>TAC Generation</b>: Converts parse tree into three-address instructions</li>
+          <li><b>Platform Independent</b>: Architecture neutral</li>
+          <li><b>Optimization Ready</b>: Simple structure</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="opt" class="card">
+      <h2>Optimization</h2>
+      <pre id="tacOpt"></pre>
+    </section>
+
+    <section id="cg" class="card">
+      <h2>Code Generation</h2>
+      <pre id="asm"></pre>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
